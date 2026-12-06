@@ -88,7 +88,7 @@
     <button data-cmd="rein-up">↑ しごく</button>
     <button data-cmd="lane-out">外へ →</button>
     <button data-cmd="whip" class="whip">鞭（X）</button>
-    <button data-cmd="camera" class="sub">カメラ（C）</button>
+    <button data-cmd="camera" class="cam-btn" title="カメラを切り替える（C）"><span class="cb-t">🎥 カメラ切替 ▶</span><span class="cb-s">騎手目線</span></button>
   </div>
   <div class="keys">↑/W しごく　↓/S 抑える　←/A 内へ　→/D 外へ　X/Enter 鞭　C カメラ　P 一時停止　M 消音　V 実況</div>
   <!-- スマホ用のタッチ操作（タッチ端末だけ表示） -->
@@ -105,7 +105,7 @@
       <button data-cmd="whip" class="tb whipb">鞭<small id="t-whip">●●●</small></button>
     </div>
     <div class="tc-top">
-      <button data-cmd="camera" class="ts" id="t-cam">カメラ</button>
+      <button data-cmd="camera" id="t-cam" class="cam-btn ts" title="カメラを切り替える（C）"><span class="cb-t">🎥 カメラ切替 ▶</span><span class="cb-s">騎手目線</span></button>
       <button data-cmd="pause" class="ts">Ⅱ</button>
       <button data-cmd="call" class="ts" id="t-call">実況</button>
     </div>
@@ -138,14 +138,17 @@
     </div>
     <div class="rp-row rp-row2">
       <span id="rp-jumps"></span>
-      <button id="rp-cam" class="rp-s">カメラ</button>
-      <select id="rp-follow" title="追う馬"></select>
-      <button id="rp-code" class="rp-s">コードをコピー</button>
+      <button id="rp-cam" class="cam-btn" title="カメラを切り替える（C）"><span class="cb-t">🎥 カメラ切替 ▶</span><span class="cb-s">騎手目線</span></button>
+      <button id="rp-follow" class="rp-s follow-btn" title="追う馬を選ぶ（F）">👁 <span id="rp-follow-n">追う馬</span> ▾</button>
+      <button id="rp-code" class="rp-s">コード</button>
       <button id="rp-exit" class="rp-s go">結果へ戻る</button>
+      <button id="rp-fold" class="rp-s" title="操作バーをたたむ">▼ たたむ</button>
     </div>
     <div class="rp-legend"><i class="k-push"></i>しごく <i class="k-pull"></i>抑える <i class="k-whip"></i>鞭 <i class="k-lane"></i>進路<span class="pc-only">　スペース 再生/停止　←→ 5秒　↑↓ 速さ　C カメラ　Esc 戻る</span></div>
   </div>
   <div id="rp-badge">REPLAY</div>
+  <button id="rp-unfold">▲ 操作を表示</button>
+  <div id="follow-pop" class="pop hidden"><div class="pop-h">追う馬を選ぶ</div><div id="follow-list"></div></div>
 </div>
 <div id="history" class="hidden">
   <div class="panel hist-box">
@@ -156,6 +159,7 @@
     <button id="hist-close" class="sub">閉じる</button>
   </div>
 </div>
+<div id="cam-chips" class="hidden"><span class="cc-h">カメラ</span><span id="cam-chip-list"></span></div>
 <div id="fade"></div>
 <div id="whipfx"></div>
 

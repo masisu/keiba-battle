@@ -369,3 +369,44 @@ body.replay .call-cap { bottom: 132px; }
   .r-buttons button { padding: 8px 12px; font-size: 13px; }
 }
 @media (max-height: 520px), (max-width: 700px) { #rp-marks .lm span { display: none; } }
+/* ===== v8b：カメラ切替ボタン・アングル一覧・追う馬・操作バーの折りたたみ ===== */
+.cam-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; gap: 2px;
+  background: linear-gradient(180deg, #13b5a8, #0b7f86) !important; color: #fff; border: 2px solid #9ff3ea !important; border-radius: 10px;
+  padding: 4px 12px; font-weight: 800; box-shadow: 0 2px 8px rgba(0,0,0,.45), 0 0 0 2px rgba(19,181,168,.25); cursor: pointer; touch-action: manipulation; }
+.cam-btn .cb-t { font-size: 14px; white-space: nowrap; }
+.cam-btn .cb-s { font-size: 11px; font-weight: 600; opacity: .95; white-space: nowrap; background: rgba(0,0,0,.25); border-radius: 6px; padding: 0 6px; }
+.cam-btn:active, .cam-btn.held { filter: brightness(1.25); transform: translateY(1px); }
+#touch .cam-btn.ts { padding: 4px 14px; min-height: 42px; }
+#cam-chips { position: fixed; left: 50%; transform: translateX(-50%); top: calc(52px + env(safe-area-inset-top)); z-index: 11; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+  max-width: 94vw; padding: 6px 8px; border-radius: 12px; background: rgba(6,14,26,.86); border: 1px solid rgba(159,243,234,.6); pointer-events: auto; touch-action: manipulation; }
+#cam-chips.hidden { display: none; }
+#cam-chips .cc-h { font-size: 12px; font-weight: 800; color: #9ff3ea; margin: 0 2px; }
+#cam-chips .chip { min-height: 38px; padding: 6px 12px; font-size: 14px; font-weight: 700; border-radius: 19px; background: #2b3a52; color: #fff; border: 1px solid rgba(255,255,255,.3); }
+#cam-chips .chip.on { background: #13b5a8; border-color: #9ff3ea; }
+.follow-btn { min-height: 38px; font-weight: 700; background: #2b3a52; border: 1px solid rgba(255,255,255,.35); max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; touch-action: manipulation; }
+.pop { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(118px + env(safe-area-inset-bottom)); z-index: 9; padding: 8px 10px; border-radius: 12px; background: rgba(6,14,26,.94); border: 1px solid rgba(255,255,255,.3); width: min(620px, 94vw); }
+.pop.hidden { display: none; }
+.pop-h { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+#follow-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.fchip { display: flex; align-items: center; gap: 6px; min-height: 42px; padding: 4px 8px; font-size: 13px; font-weight: 700; text-align: left; background: #2b3a52; color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; touch-action: manipulation; }
+.fchip.on { background: #1d6fe8; border-color: #9cc3ff; }
+.fchip .wk { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 4px; border: 1px solid #888; flex: none; }
+.fchip em { font-style: normal; font-size: 10px; color: #ffd23a; margin-left: auto; }
+.rp-bar { transition: transform .3s, opacity .3s; }
+body.rp-hidebar .rp-bar { transform: translateX(-50%) translateY(130%); opacity: 0; pointer-events: none; }
+#rp-unfold { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(8px + env(safe-area-inset-bottom)); display: none; padding: 8px 18px; font-size: 13px; font-weight: 800; border-radius: 18px; background: rgba(29,111,232,.9); border: 1px solid #9cc3ff; }
+body.rp-hidebar #rp-unfold { display: block; }
+body.rp-hidebar .call-cap { bottom: 56px; }
+#rp-cam { min-height: 40px; }
+@media (max-height: 520px), (max-width: 700px) {
+  .pop { bottom: calc(96px + env(safe-area-inset-bottom)); }
+  #follow-list { grid-template-columns: repeat(4, 1fr); } .fchip { font-size: 11px; min-height: 40px; padding: 3px 6px; }
+  .cam-btn .cb-t { font-size: 12px; } .cam-btn .cb-s { font-size: 10px; } .cam-btn { padding: 3px 9px; }
+  .follow-btn { min-height: 40px !important; font-size: 12px !important; max-width: 170px; }
+  #cam-chips { top: calc(46px + env(safe-area-inset-top)); } #cam-chips .chip { min-height: 40px; padding: 6px 11px; font-size: 13px; }
+  body.replay #cam-chips { top: calc(30px + env(safe-area-inset-top)); }
+  #rp-jumps button { min-height: 36px; }
+}
+.keys { bottom: 3px; font-size: 11px; }
+.controls { bottom: 22px; align-items: stretch; }
+.controls .cam-btn { padding: 2px 12px; }
