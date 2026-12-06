@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b1a2a">
+<title>対戦競馬ゲーム（フェーズ1：CPU戦）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="loading">読み込み中…</div>
+<div id="labels"></div>
+
+<!-- 馬選択 -->
+<div id="select" class="screen">
+  <div id="credit">歓声の声：Open JTalk＋HTS Voice「NIT ATR503 M001」／実況の声：Open JTalk＋HTS Voice「Mei」 (c) Nagoya Institute of Technology（CC BY 3.0・加工あり） / 馬モデル：Quaternius（CC0）</div>
+  <div class="sel-head">
+    <h1>対戦競馬ゲーム <small>芝2400m・左回り</small></h1>
+    <div id="conditions" class="panel cond"></div>
+  </div>
+  <div class="sel-body">
+    <div id="horse-list" class="panel list"></div>
+    <div id="horse-detail" class="panel detail"></div>
+  </div>
+  <div class="sel-foot panel">
+    <div class="diff">CPUの強さ：<span id="diff-buttons"></span></div>
+    <div class="diff">画質：<span id="q-buttons"></span></div>
+    <div class="diff">実況：<span id="call-buttons"></span><input type="range" id="call-vol" min="0" max="100" step="5" title="実況の音量"><span id="call-vol-v"></span></div>
+    <button id="btn-reroll" class="sub">天候・馬場を変える</button>
+    <button id="btn-go" class="go">この馬で出走する</button>
+  </div>
+</div>
+
+<!-- スタート -->
+<div id="gate" class="screen hidden">
+  <div id="gate-guide" class="gate-guide">
+    <div class="gg-line1">赤い印が白い線に重なったら</div>
+    <div class="gg-line2 pc-only"><span class="keycap">スペース</span> キー<small>（またはスタートボタン）</small>！</div>
+    <div class="gg-line2 touch-only"><span class="keycap">スタート</span> をタップ！</div>
+  </div>
+  <div id="judge" class="judge"></div>
+  <div class="gate-box panel">
+    <div id="gate-msg" class="gate-msg">ゲートイン…</div>
+    <div class="meter" id="meter"><div class="zone z-late"></div><div class="zone z-ok"></div><div class="zone z-perfect"></div><div class="target"></div><div id="marker" class="marker"></div></div>
+    <div class="meter-legend"><span class="lg-p">完璧</span><span class="lg-o">成功</span><span class="lg-l">遅れ</span><span>それ以外は失敗（出遅れ）</span></div>
+    <button id="btn-start" class="go big">スタート</button>
+  </div>
+</div>
+
+<!-- レース中の表示 -->
+<div id="hud" class="hidden">
+  <div class="hud-tl panel">
+    <div class="big-num"><span id="h-rem">2400</span><small>m</small></div>
+    <div class="row"><span>残り距離</span></div>
+    <div class="row"><span>順位</span><b id="h-rank">-/8</b></div>
+    <div class="row"><span>タイム</span><b id="h-time">0:00.0</b></div>
+  </div>
+  <div class="hud-tc panel"><div id="h-pace">前半1000m　推定 --.-秒</div><div id="h-msg" class="msg"></div></div>
+  <div class="hud-tr panel">
+    <div class="name" id="h-name"></div>
+    <div class="lbl">スタミナ</div><div class="bar"><div id="h-stamina"></div></div>
+    <div class="lbl">折り合い <b id="h-settle-name"></b></div>
+    <div id="h-settle" class="settle-meter">
+      <div class="sm-ends"><span>抑えすぎ</span><span>ちょうどよい</span><span>行きたがり</span></div>
+      <div class="sm-track">
+        <div class="sm-center"></div>
+        <div id="h-settle-needle" class="sm-needle"><i></i></div>
+      </div>
+    </div>
+    <div id="h-settle-hint" class="settle-hint good">
+      <div class="sh-state" id="h-settle-state">いい感じ</div>
+      <div class="sh-act" id="h-settle-act">そのまま</div>
+      <div class="sh-impr" id="h-settle-impr" hidden>↑ 改善中</div>
+    </div>
+    <div class="row"><span>鞭</span><b id="h-whip">●●●</b></div>
+    <div class="row"><span>手綱</span><b id="h-rein"></b></div>
+    <div class="row"><span>コース</span><b id="h-lane"></b></div>
+  </div>
+  <canvas id="minimap" width="240" height="130" class="panel"></canvas>
+  <div class="controls">
+    <button data-cmd="lane-in">← 内へ</button>
+    <button data-cmd="rein-down">↓ 抑える</button>
+    <button data-cmd="rein-up">↑ しごく</button>
+    <button data-cmd="lane-out">外へ →</button>
+    <button data-cmd="whip" class="whip">鞭（X）</button>
+    <button data-cmd="camera" class="sub">カメラ（C）</button>
+  </div>
+  <div class="keys">↑/W しごく　↓/S 抑える　←/A 内へ　→/D 外へ　X/Enter 鞭　C カメラ　P 一時停止　M 消音　V 実況</div>
+  <!-- スマホ用のタッチ操作（タッチ端末だけ表示） -->
+  <div id="touch" class="touch-only">
+    <div class="tc-left">
+      <button data-cmd="lane-in" class="tb lane">◀<small>内へ</small></button>
+      <button data-cmd="lane-out" class="tb lane">▶<small>外へ</small></button>
+    </div>
+    <div class="tc-right">
+      <div class="tc-reins">
+        <button data-cmd="rein-up" class="tb push">▲<small>しごく</small></button>
+        <button data-cmd="rein-down" class="tb pull">▼<small>抑える</small></button>
+      </div>
+      <button data-cmd="whip" class="tb whipb">鞭<small id="t-whip">●●●</small></button>
+    </div>
+    <div class="tc-top">
+      <button data-cmd="camera" class="ts">カメラ</button>
+      <button data-cmd="pause" class="ts">Ⅱ</button>
+      <button data-cmd="call" class="ts" id="t-call">実況</button>
+    </div>
+  </div>
+  <div id="call-cap" class="call-cap"><span class="mic">実況</span><span id="call-text"></span></div>
+</div>
+
+<!-- ゴールの演出 -->
+<div id="fx" class="hidden">
+  <div id="fx-flash"></div>
+  <div id="fx-goal"><div class="g1">ゴール！</div><div class="g2" id="fx-goal-sub"></div></div>
+  <div id="fx-photo">写真判定</div>
+  <div id="fx-place"><div class="p1" id="fx-place-n"></div><div class="p2" id="fx-place-sub"></div></div>
+  <canvas id="confetti"></canvas>
+  <div id="board" class="board">
+    <div class="b-head"><span>着順掲示板</span><span id="b-lamp" class="lamp"></span></div>
+    <table id="b-rows"></table>
+  </div>
+  <button id="fx-skip"><span class="pc-only">Enter / クリック：</span>結果へ ▶</button>
+</div>
+<div id="fade"></div>
+
+<!-- 結果 -->
+<div id="result" class="screen hidden">
+  <div class="panel result-box">
+    <h2 id="r-title">レース結果</h2>
+    <div id="r-summary"></div>
+    <table id="r-table"></table>
+    <div class="r-buttons"><button id="btn-again" class="go">同じ条件でもう一度</button><button id="btn-back" class="sub">馬選択へ</button></div>
+  </div>
+</div>
+<div id="settle-tip" class="hidden">
+  <div class="tip-box">
+    <div class="tip-ttl">折り合いの見方</div>
+    <div class="tip-line">ゲージが<strong>右</strong>に寄ったら<strong>行きすぎ</strong>です。</div>
+    <div class="tip-act"><span class="keycap sm">↓</span> で抑えましょう</div>
+    <div class="tip-line">ゲージが<strong>左</strong>に寄ったら<strong>抑えすぎ</strong>です。</div>
+    <div class="tip-act"><span class="keycap sm">↑</span> で緩めましょう</div>
+    <div class="tip-line">中央の青が目標です。</div>
+    <button id="btn-settle-tip" class="sub">わかった</button>
+  </div>
+</div>
+<div id="paused" class="hidden">一時停止中<span class="pc-only">（P で再開）</span><span class="touch-only">（タップで再開）</span></div>
+<div id="rotate"><div class="rot-icon">📱↻</div><div>横向きにしてお楽しみください</div><small>画面を横にすると大きなボタンで操作できます</small></div>
+<script src="game.js"></script>
+</body>
+</html>

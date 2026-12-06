@@ -1,0 +1,17 @@
+【素材とクレジット】
+■ 歓声の声（「差せ！」「そのまま！」「行けー！」「残せ！」・馬名の絶叫など）
+  日本語音声合成 Open JTalk（Modified BSD）を pyopenjtalk / pyopenjtalk-plus（MIT）経由で使用。
+  声：HTS Voice「NIT ATR503 M001」 (c) 2003-2012 Nagoya Institute of Technology, HTS Working Group
+      Creative Commons Attribution 3.0（CC BY 3.0）  http://hts.sp.nitech.ac.jp/
+      https://creativecommons.org/licenses/by/3.0/
+  この声を元に、ピッチ・速さの変更、歪み・帯域加工、重ね合わせ、残響を加えて「叫び」「どよめき」「絶叫」に加工しています（改変あり）。
+  どよめき・拍手のループ音も、上記の声と合成ノイズからプログラムで作成。
+■ 実況の声（「最後の直線に向きました！」「◯◯先頭でゴールイン！」など）
+  日本語音声合成 Open JTalk（Modified BSD）を pyopenjtalk-plus（MIT）経由で使用。
+  声：HTS Voice「Mei」（mei_normal） (c) 2009-2013 Nagoya Institute of Technology, MMDAgent Project Team
+      Creative Commons Attribution 3.0（CC BY 3.0）  http://www.mmdagent.jp/
+      https://creativecommons.org/licenses/by/3.0/
+  フレーズごとに合成し、帯域調整・軽い圧縮を加えて1本の音声にまとめています（改変あり）。
+■ 馬の3Dモデル  Quaternius「Horse」 CC0（パブリックドメイン）  https://poly.pizza/
+■ 3Dエンジン  three.js（MIT）
+その他の音・コース・観客・騎手はプログラムで生成。
