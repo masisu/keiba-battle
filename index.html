@@ -30,6 +30,7 @@
     <div class="diff">CPUの強さ：<span id="diff-buttons"></span></div>
     <div class="diff">画質：<span id="q-buttons"></span></div>
     <div class="diff">実況：<span id="call-buttons"></span><input type="range" id="call-vol" min="0" max="100" step="5" title="実況の音量"><span id="call-vol-v"></span></div>
+    <button id="btn-history" class="sub">過去のレース</button>
     <button id="btn-reroll" class="sub">天候・馬場を変える</button>
     <button id="btn-go" class="go">この馬で出走する</button>
   </div>
@@ -125,6 +126,36 @@
   </div>
   <button id="fx-skip"><span class="pc-only">Enter / クリック：</span>結果へ ▶</button>
 </div>
+<!-- リプレイ -->
+<div id="replay" class="hidden">
+  <div id="rp-order" class="panel"></div>
+  <div class="rp-bar panel">
+    <div class="rp-row">
+      <button id="rp-play" class="rp-b" title="再生／一時停止（スペース）">❚❚</button>
+      <span id="rp-time" class="rp-time">0:00.0</span>
+      <div class="rp-seek"><div id="rp-marks"></div><input id="rp-range" type="range" min="0" max="100" step="1" value="0"></div>
+      <span id="rp-speeds"></span>
+    </div>
+    <div class="rp-row rp-row2">
+      <span id="rp-jumps"></span>
+      <button id="rp-cam" class="rp-s">カメラ</button>
+      <select id="rp-follow" title="追う馬"></select>
+      <button id="rp-code" class="rp-s">コードをコピー</button>
+      <button id="rp-exit" class="rp-s go">結果へ戻る</button>
+    </div>
+    <div class="rp-legend"><i class="k-push"></i>しごく <i class="k-pull"></i>抑える <i class="k-whip"></i>鞭 <i class="k-lane"></i>進路<span class="pc-only">　スペース 再生/停止　←→ 5秒　↑↓ 速さ　C カメラ　Esc 戻る</span></div>
+  </div>
+  <div id="rp-badge">REPLAY</div>
+</div>
+<div id="history" class="hidden">
+  <div class="panel hist-box">
+    <h2>過去のレース <small>（直近5レース）</small></h2>
+    <div id="hist-list"></div>
+    <div class="hist-code"><input id="hist-input" placeholder="リプレイコードを貼り付け（KB1.…）"><button id="hist-play" class="go">コードで再生</button></div>
+    <div id="hist-msg"></div>
+    <button id="hist-close" class="sub">閉じる</button>
+  </div>
+</div>
 <div id="fade"></div>
 <div id="whipfx"></div>
 
@@ -134,7 +165,7 @@
     <h2 id="r-title">レース結果</h2>
     <div id="r-summary"></div>
     <table id="r-table"></table>
-    <div class="r-buttons"><button id="btn-again" class="go">同じ条件でもう一度</button><button id="btn-back" class="sub">馬選択へ</button></div>
+    <div class="r-buttons"><button id="btn-replay" class="go big rp-big">▶ リプレイを見る</button><button id="btn-again" class="go">同じ条件でもう一度</button><button id="btn-back" class="sub">馬選択へ</button></div>
   </div>
 </div>
 <div id="settle-tip" class="hidden">
