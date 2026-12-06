@@ -296,3 +296,15 @@ body[data-phase="gate"] #touch .tc-left, body[data-phase="gate"] #touch .tc-righ
   #hud .hud-tl .row { line-height: 1.25; }
   #fx-skip { top: calc(8px + env(safe-area-inset-top)); bottom: auto; font-size: 14px; padding: 8px 18px; }
 }
+
+/* 騎手目線で鞭を入れた瞬間：画面のふちが赤く脈打つ */
+#whipfx { position: fixed; inset: 0; pointer-events: none; z-index: 5; opacity: 0; box-shadow: inset 0 0 120px 30px rgba(255,60,30,.75); }
+#whipfx.go { animation: whipfx .7s ease-out; }
+@keyframes whipfx { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 騎手目線でしごいている間：画面の左右に流れる線（スピード感） */
+body.pushing::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 4;
+  background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(255,255,255,.07) 14px 16px);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 55%, transparent 45%, #000 85%); mask-image: radial-gradient(ellipse at 50% 55%, transparent 45%, #000 85%);
+  animation: pushfx .35s linear infinite; }
+@keyframes pushfx { 0% { opacity: .55; } 50% { opacity: 1; } 100% { opacity: .55; } }
